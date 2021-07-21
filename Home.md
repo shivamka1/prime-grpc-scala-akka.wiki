@@ -16,6 +16,30 @@ We can write two services namely `prime-generator` and `prime-proxy`.
 
 The RESTful endpoints could be made available for consumption behind a `reverse-proxy` server as shown in the diagram above. Since both the `prime-generator` and `prime-proxy` services are stateless we could scale these services hassle-free by spinning-up multiple container instances and have them load balanced behind a reverse proxy.
 
+## Project Layout
+The complete project is laid out under following directories:
+- #### `prime-generator`
+  This directory hosts all the resources, source and test code pertaining to `prime-generator` service.
+
+- #### `prime-proxy`
+  This directory hosts all the resources, source and test code pertaining to `prime-proxy` service. It also contains the end-to-end integration tests.
+
+- #### `prime-common`
+  This directory hosts all the common code.
+
+- #### `prime-protobuf`
+  gRPC proto files are maintained in a separate SBT project as suggest by [akka-grpc docs](https://doc.akka.io/docs/akka-grpc/current/buildtools/sbt.html#loading-proto-files-from-artifacts). This is done to avoid maintaining proto files in multiple locations which could soon lead to maintenance nightmare with the rise of number of proto files. 
+
+  The project can be **cross-compiled** to multiple Scala versions. This is helpful if gRPC client and server are on different Scala versions.
+
+  Once jars are published, the following library dependency could be added to both client and server `build.sbt`:
+  ```scala
+  libraryDependencies += "com.iamsmkr" %% "prime-protobuf" % ""0.1"" % "protobuf-src"
+  ``` 
+
+- #### `deploy` 
+  This directory hosts all kubernetes deployment manifest files under `deploy/k8s` and a convenience script to install `minikube` and `kubectl` under `deploy/script`.
+
 ## Testing Services
 See [README](https://github.com/iamsmkr/prime-grpc-scala-akka/blob/main/README.md) on how to run tests.
 
@@ -35,6 +59,3 @@ See [README](https://github.com/iamsmkr/prime-grpc-scala-akka/blob/main/README.m
   Simplest of all test suites, end-to-end integration tests attempt to make REST API calls to actual `proxy-server` instance and validates responses.
 
   **Note**: End-to-end integration testing requires both `prime-proxy` and `prime-generator` services to be up and running.
-
-
-## Project Layout
