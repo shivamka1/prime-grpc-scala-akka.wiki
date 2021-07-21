@@ -2,12 +2,18 @@
 The requirement is to design and develop services that work in synergy using gRPC to stream a comma-separated sequence of prime numbers up to a given number (and including if a prime number itself) over RESTful endpoints.
 
 ## Design Proposal
-We can write two services namely `prime-generator` and `prime-proxy`.
+We can write two services namely `prime-generator` and `prime-proxy`. 
 
-<p align="center">
-  <img src="https://i.postimg.cc/TwJV6kX8/prime.png" />
-</p>
+- `prime-generator` will be responsible for efficiently generating a sequence of prime numbers up until a given number and stream it to `prime-proxy` over gRPC when requested.
+
+- `prime-proxy` can then stream these prime numbers as a comma-separated sequence of numbers over RESTful endpoints.
+
+<br/>
 
 [![prime.png](https://i.postimg.cc/TwJV6kX8/prime.png)](https://postimg.cc/MMXM0mTt)
+
+<br/>
+
+The RESTful endpoints could be made available for consumption behind a `reverse-proxy` server as shown in the diagram above. Since both the `prime-generator` and `prime-proxy` services are stateless we could scale these services hassle-free by spinning-up multiple container instances and have them load balanced behind a reverse proxy.
 
 ## Project Layout
