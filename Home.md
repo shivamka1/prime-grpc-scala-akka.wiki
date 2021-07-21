@@ -6,7 +6,7 @@ We can write two services namely `prime-generator` and `prime-proxy`.
 
 - `prime-generator` will be responsible for efficiently generating a sequence of prime numbers up until a given number and stream it to `prime-proxy` over gRPC when requested.
 
-- `prime-proxy` can then stream these prime numbers as a comma-separated sequence of numbers over RESTful endpoints.
+- `prime-proxy` can then stream these prime numbers as a comma-separated sequence of numbers over RESTful endpoints. These endpoints could also be made available over **CORS** to avoid **cross origin** issues.
 
 <br/>
 
