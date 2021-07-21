@@ -61,7 +61,7 @@ See [README](https://github.com/iamsmkr/prime-grpc-scala-akka/blob/main/README.m
   **Note**: End-to-end integration testing requires both `prime-proxy` and `prime-generator` services to be up and running.
 
 ## What are other REST APIs for?
-Every REST endpoint implementation was a step towards fulfilling the requirement of implementing an REST endpoint that streams prime numbers as a comma-separated sequence. Although we use Akka HTTP day-in day-out at our work but I wasn't aware of Akka HTTP support for [Source Streaming](https://doc.akka.io/docs/akka-http/current/routing-dsl/source-streaming-support.html#source-streaming). (I decided to keep all the endpoints for my future references.)
+Every REST endpoint implementation was a step towards fulfilling the requirement of implementing an REST endpoint that streams prime numbers as a comma-separated sequence (I decided to keep all the endpoints for my future references). Although we use Akka HTTP day-in day-out at our work but I wasn't aware of Akka HTTP support for [Source Streaming](https://doc.akka.io/docs/akka-http/current/routing-dsl/source-streaming-support.html#source-streaming).
 
 The endpoints were implemented in the following order:
 - `/prime/23/seq`
