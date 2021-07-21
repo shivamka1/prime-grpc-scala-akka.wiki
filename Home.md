@@ -66,7 +66,7 @@ Every REST endpoint implementation was a step towards fulfilling the requirement
 The endpoints were implemented in the following order:
 - `/prime/23/seq`
 
-  I tried implementing in-memory comma-separated sequence of prime numbers knowing that it would result into **OOM issue** when present with a large number. So I decided to put an upper circuit of `10000` prime numbers to be returned by the API.
+  I tried implementing in-memory comma-separated sequence of prime numbers knowing that it would result into **OOM issue** when present with a very large number. So I decided to put an upper circuit of `10000` prime numbers to be returned by the API.
 
 - `/prime/23/sse`
 
@@ -74,8 +74,8 @@ The endpoints were implemented in the following order:
 
 - `/prime/23/csv-stream`
 
-  Stumbling upon Akka HTTP support for [CSV Source Streaming](https://doc.akka.io/docs/akka-http/current/routing-dsl/source-streaming-support.html#simple-csv-streaming-example), I tried that example solution but realised that it won't be possible to implement a comma-separated sequence of prime numbers with the default `CsvEntityStreamingSupport` class.
+  Stumbling upon Akka HTTP support for [CSV Source Streaming](https://doc.akka.io/docs/akka-http/current/routing-dsl/source-streaming-support.html#simple-csv-streaming-example), I tried the example explained in the docs but realised that it won't be possible to implement a comma-separated sequence of prime numbers with the default `CsvEntityStreamingSupport` class.
 
 - `/prime/23`
 
-  With the help of awesome Stackoverflow community I was able to implement a custom `CsvEntityStreamingSupport` instance that fulfilled the requirement of streaming comma-separated sequence of prime numbers.
+  With the help of awesome Stackoverflow community, I was able to implement a custom `CsvEntityStreamingSupport` instance that fulfilled the requirement of streaming comma-separated sequence of prime numbers.
