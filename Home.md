@@ -59,3 +59,23 @@ See [README](https://github.com/iamsmkr/prime-grpc-scala-akka/blob/main/README.m
   Simplest of all test suites, end-to-end integration tests attempt to make REST API calls to actual `proxy-server` instance and validates responses.
 
   **Note**: End-to-end integration testing requires both `prime-proxy` and `prime-generator` services to be up and running.
+
+## What are other REST APIs for?
+Every REST endpoint implementation was a step towards fulfilling the requirement of implementing an REST endpoint that streams prime numbers as a comma-separated sequence. Although we use Akka HTTP day-in day-out at our work but I wasn't aware of Akka HTTP support for [Source Streaming](https://doc.akka.io/docs/akka-http/current/routing-dsl/source-streaming-support.html#source-streaming). 
+
+The endpoints were implemented in the following order:
+- `/prime/23/seq`
+
+  I tried implementing in-memory comma-separated sequence of prime numbers knowing that it would result into **OOM issue** when present with a large number. So I decided to put an upper circuit of `10000` prime numbers to be returned by the API.
+
+- `/prime/23/sse`
+
+  Then I thought it should be enough to implement the required API as ServerSentEvents.
+
+- `/prime/23/csv-stream`
+
+  Stumbling upon Akka HTTP support for [CSV Source Streaming](https://doc.akka.io/docs/akka-http/current/routing-dsl/source-streaming-support.html#simple-csv-streaming-example), I tried that example solution but realised that it won't be possible to implement a comma-separated sequence of prime numbers with the default `CsvEntityStreamingSupport` class.
+
+- `/prime/23`
+
+  With the help of awesome Stackoverflow community I was able to implement a custom `CsvEntityStreamingSupport` instance that fulfilled the requirement of streaming comma-separated sequence of prime numbers.
