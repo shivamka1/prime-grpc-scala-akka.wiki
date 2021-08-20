@@ -10,7 +10,7 @@ We can write two services namely `prime-generator` and `prime-proxy`.
 
 <br/>
 
-[![prime.png](https://i.postimg.cc/TwJV6kX8/prime.png)](https://postimg.cc/MMXM0mTt)
+[![grpc.png](https://i.postimg.cc/m2Zvr6r3/grpc.png)](https://postimg.cc/DmDjj6Lm)
 
 <br/>
 
